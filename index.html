@@ -429,12 +429,41 @@
     }
 
     // Shows an observation-search error without hiding patient identity.
-    function showObservationError(message) {
-      document.getElementById("loading").hidden = true;
-      var node = document.getElementById("observation-error");
-      node.hidden = false;
-      node.textContent = message;
-    }
+   function createHealthSummaryBundle() {
+  if (!currentPatient) {
+    throw new Error("Patient information is not available.");
+  }
+
+  var now = new Date().toISOString();
+
+  return {
+    resourceType: "Bundle",
+    id: "health-summary-" + Date.now(),
+    type: "collection",
+    timestamp: now,
+    entry: [
+      {
+        fullUrl: "urn:uuid:" + currentPatient.id,
+        resource: currentPatient
+      }
+    ].concat(
+      currentObservations.map(function (observation) {
+        return {
+          fullUrl: "urn:uuid:" + observation.id,
+          resource: observation
+        };
+      })
+    )
+  };
+}
+
+// Shows an observation-search error without hiding patient identity.
+function showObservationError(message) {
+  document.getElementById("loading").hidden = true;
+  var node = document.getElementById("observation-error");
+  node.hidden = false;
+  node.textContent = message;
+}
   </script>
 </body>
 </html>
