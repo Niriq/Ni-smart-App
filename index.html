@@ -220,17 +220,23 @@
         encodeURIComponent(patientId) +
         "&code=" + codes.join(",");
 
-      return client.request(query).then(function (bundle) {
-        var entries = bundle && Array.isArray(bundle.entry)
-          ? bundle.entry : [];
+     return client.request(query).then(function (bundle) {
+    var entries = bundle && Array.isArray(bundle.entry)
+      ? bundle.entry : [];
 
-        var observations = entries
-          .map(function (entry) { return entry.resource; })
-          .filter(function (resource) {
-            return resource && resource.resourceType === "Observation";
-          });
+    var observations = entries
+      .map(function (entry) { return entry.resource; })
+      .filter(function (resource) {
+        return resource && resource.resourceType === "Observation";
+      });
 
-        displayObservations(observations);
+    // Save observations so we can use them to create the health summary.
+    currentObservations = observations;
+
+    // Enable the health summary button.
+    document.getElementById("create-ips").disabled = false;
+
+    displayObservations(observations);
       }).catch(function (error) {
         showObservationError(
           "We could not retrieve your health results. Your patient information is still available. " +
