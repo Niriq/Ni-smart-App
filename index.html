@@ -442,18 +442,16 @@
     type: "collection",
     timestamp: now,
     entry: [
-      {
-        fullUrl: "urn:uuid:" + currentPatient.id,
-        resource: currentPatient
-      }
-    ].concat(
-      currentObservations.map(function (observation) {
-        return {
-          fullUrl: "urn:uuid:" + observation.id,
-          resource: observation
-        };
-      })
-    )
+  {
+    resource: currentPatient
+  }
+].concat(
+  currentObservations.map(function (observation) {
+    return {
+      resource: observation
+    };
+  })
+)
   };
 }
 
