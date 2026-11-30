@@ -178,7 +178,10 @@
       sessionStorage.clear();
       location.href = "./";
     });
-
+// Connects the health summary button to the download function.
+document.getElementById("create-ips").addEventListener("click", function () {
+  downloadHealthSummary();
+});
     // Displays the patient's name, gender, birth date, and calculated age.
     function showPatient(patient) {
       document.getElementById("signed-out").hidden = true;
