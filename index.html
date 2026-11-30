@@ -148,6 +148,9 @@
   </main>
 
   <script>
+   var currentPatient = null;
+   var currentObservations = [];
+    
     var params = new URLSearchParams(location.search);
     var cameBackFromAuth =
       params.has("code") || params.has("error") || params.has("state");
@@ -155,12 +158,14 @@
     // Completes SMART sign-in, reads the signed-in patient's identity,
     // and then loads only that patient's requested health observations.
     FHIR.oauth2.ready()
-      .then(function (client) {
-        return client.patient.read().then(function (patient) {
-          showPatient(patient);
-          return loadObservations(client, patient);
-        });
-      })
+      
+     .then(function (client) {
+  return client.patient.read().then(function (patient) {
+    currentPatient = patient;
+    showPatient(patient);
+    return loadObservations(client, patient);
+  });
+})
       .catch(function (error) {
         if (cameBackFromAuth) {
           showError(error);
