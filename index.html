@@ -124,7 +124,21 @@
               <td id="ldl-date">Not recorded</td>
             </tr>
           </tbody>
-        </table>
+       </table>
+
+        <section aria-labelledby="ips-heading">
+          <h2 id="ips-heading">Health summary</h2>
+          <p>
+            Create a downloadable FHIR health summary using your
+            available patient information and observations.
+          </p>
+
+          <button type="button" id="create-ips" disabled>
+            Create Health Summary
+          </button>
+
+          <p id="ips-status" class="muted" aria-live="polite"></p>
+        </section>
       </section>
 
       <p><a href="./" id="sign-out">Sign out</a></p>
