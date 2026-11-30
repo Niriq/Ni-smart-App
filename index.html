@@ -515,37 +515,7 @@ function downloadHealthSummary() {
       "We could not create the health summary. " +
       (error && error.message ? error.message : "");
   }
-} function downloadHealthSummary() {
-  try {
-    var bundle = createHealthSummaryBundle();
-    var json = JSON.stringify(bundle, null, 2);
-    var blob = new Blob([json], {
-      type: "application/fhir+json"
-    });
-
-    var url = URL.createObjectURL(blob);
-    var link = document.createElement("a");
-
-    link.href = url;
-    link.download = "health-summary.json";
-
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 1000);
-
-    document.getElementById("ips-status").textContent =
-      "Your health summary has been downloaded.";
-
-  } catch (error) {
-    document.getElementById("ips-status").textContent =
-      "We could not create the health summary. " +
-      (error && error.message ? error.message : "");
-  }
-}// Shows an observation-search error without hiding patient identity.
+// Shows an observation-search error without hiding patient identity.
 function showObservationError(message) {
   document.getElementById("loading").hidden = true;
   var node = document.getElementById("observation-error");
