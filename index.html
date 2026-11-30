@@ -455,7 +455,7 @@
   };
 }
 
-// Shows an observation-search error without hiding patient identity.
+// Builds an intermediate FHIR collection Bundle from patient data.
 function showObservationError(message) {
   document.getElementById("loading").hidden = true;
   var node = document.getElementById("observation-error");
