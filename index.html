@@ -428,8 +428,8 @@
       return age + " years";
     }
 
-    // Shows an observation-search error without hiding patient identity.
-   function createHealthSummaryBundle() {
+// Builds an intermediate FHIR collection Bundle from patient data.
+function createHealthSummaryBundle() {
   if (!currentPatient) {
     throw new Error("Patient information is not available.");
   }
@@ -455,7 +455,7 @@
   };
 }
 
-// Builds an intermediate FHIR collection Bundle from patient data.
+// Shows an observation-search error without hiding patient identity.
 function showObservationError(message) {
   document.getElementById("loading").hidden = true;
   var node = document.getElementById("observation-error");
