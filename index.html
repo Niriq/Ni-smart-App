@@ -487,7 +487,8 @@ function downloadHealthSummary() {
     document.getElementById("ips-status").textContent =
       "We could not create the health summary. " +
       (error && error.message ? error.message : "");
-  }
+   }
+}
 // Shows an observation-search error without hiding patient identity.
 function showObservationError(message) {
   document.getElementById("loading").hidden = true;
