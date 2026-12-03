@@ -150,6 +150,11 @@
   <script>
    var currentPatient = null;
    var currentObservations = [];
+ // Additional resources used to build the IPS document.
+var currentConditions = [];
+var currentAllergies = [];
+var currentMedicationRequests = [];
+var currentMedicationStatements = [];
     
     var params = new URLSearchParams(location.search);
     var cameBackFromAuth =
