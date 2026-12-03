@@ -470,8 +470,94 @@ function loadAdditionalIPSResources(client, patient) {
       }
 
       return age + " years";
-    }
+         }
+    
+    // Creates the main Composition resource for the health summary.
+    function createIPSComposition() {
+      if (!currentPatient || !currentPatient.id) {
+        throw new Error("Patient information is not available.");
+      }
 
+      var patientReference = {
+        reference: "Patient/" + currentPatient.id
+      };
+
+      return {
+        resourceType: "Composition",
+        id: "ips-composition",
+        status: "preliminary",
+        type: {
+          coding: [{
+            system: "http://loinc.org",
+            code: "60591-5",
+            display: "Patient summary Document"
+          }],
+          text: "International Patient Summary"
+        },
+        subject: patientReference,
+        date: new Date().toISOString(),
+        author: [patientReference],
+        title: "International Patient Summary",
+        section: [
+          {
+            title: "Allergies and Intolerances",
+            code: {
+              coding: [{
+                system: "http://loinc.org",
+                code: "48765-2",
+                display: "Allergies and adverse reactions"
+              }]
+            },
+            text: {
+              status: "generated",
+              div: '<div xmlns="http://www.w3.org/1999/xhtml">Allergy information will be added here.</div>'
+            }
+          },
+          {
+            title: "Medication Summary",
+            code: {
+              coding: [{
+                system: "http://loinc.org",
+                code: "10160-0",
+                display: "History of Medication use"
+              }]
+            },
+            text: {
+              status: "generated",
+              div: '<div xmlns="http://www.w3.org/1999/xhtml">Medication information will be added here.</div>'
+            }
+          },
+          {
+            title: "Problem List",
+            code: {
+              coding: [{
+                system: "http://loinc.org",
+                code: "11450-4",
+                display: "Problem list"
+              }]
+            },
+            text: {
+              status: "generated",
+              div: '<div xmlns="http://www.w3.org/1999/xhtml">Condition information will be added here.</div>'
+            }
+          },
+          {
+            title: "Results",
+            code: {
+              coding: [{
+                system: "http://loinc.org",
+                code: "30954-2",
+                display: "Relevant diagnostic tests and laboratory data"
+              }]
+            },
+            text: {
+              status: "generated",
+              div: '<div xmlns="http://www.w3.org/1999/xhtml">Observation results will be added here.</div>'
+            }
+          }
+        ]
+      };
+    }
 // Builds an intermediate FHIR collection Bundle from patient data.
 function createHealthSummaryBundle() {
   if (!currentPatient) {
