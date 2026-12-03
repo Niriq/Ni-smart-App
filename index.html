@@ -481,7 +481,6 @@ function loadAdditionalIPSResources(client, patient) {
       var patientReference = {
         reference: "Patient/" + currentPatient.id
       };
-
       return {
         resourceType: "Composition",
         id: "ips-composition",
@@ -496,7 +495,10 @@ function loadAdditionalIPSResources(client, patient) {
         },
         subject: patientReference,
         date: new Date().toISOString(),
-        author: [patientReference],
+      author: [{
+  reference: "Device/health-summary-app",
+  display: "SMART Patient App"
+}],
         title: "International Patient Summary",
         section: [
           {
