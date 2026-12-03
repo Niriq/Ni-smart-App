@@ -257,6 +257,27 @@ document.getElementById("create-ips").addEventListener("click", function () {
         );
       });
     }
+    .map(function (entry) { return entry.resource; })
+        .filter(function (resource) {
+          return resource && resource.resourceType === resourceType;
+        });
+    }).catch(function () {
+      return [];
+    });
+  }
+
+  return Promise.all([
+    searchResources("Condition"),
+    searchResources("AllergyIntolerance"),
+    searchResources("MedicationRequest"),
+    searchResources("MedicationStatement")
+  ]).then(function (results) {
+    currentConditions = results[0];
+    currentAllergies = results[1];
+    currentMedicationRequests = results[2];
+    currentMedicationStatements = results[3];
+  });
+}
 
     // Finds the newest matching measurement and displays its value and date.
     function displayObservations(observations) {
