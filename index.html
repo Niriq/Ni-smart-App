@@ -246,10 +246,13 @@ document.getElementById("create-ips").addEventListener("click", function () {
     // Save observations so we can use them to create the health summary.
     currentObservations = observations;
 
-    // Enable the health summary button.
+   // Enable the health summary button.
     document.getElementById("create-ips").disabled = false;
 
     displayObservations(observations);
+
+    // Load conditions, allergies, and medication information.
+    return loadAdditionalIPSResources(client, patient);
       }).catch(function (error) {
         showObservationError(
           "We could not retrieve your health results. Your patient information is still available. " +
