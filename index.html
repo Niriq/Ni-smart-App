@@ -510,6 +510,15 @@ function loadAdditionalIPSResources(client, patient) {
                 display: "Allergies and adverse reactions"
               }]
             },
+            entry: currentAllergies
+              .filter(function (allergy) {
+                return allergy.id;
+              })
+              .map(function (allergy) {
+                return {
+                  reference: "AllergyIntolerance/" + allergy.id
+                };
+              }),
             text: {
               status: "generated",
               div: '<div xmlns="http://www.w3.org/1999/xhtml">Allergy information will be added here.</div>'
@@ -524,6 +533,16 @@ function loadAdditionalIPSResources(client, patient) {
                 display: "History of Medication use"
               }]
             },
+              entry: currentMedicationRequests
+              .concat(currentMedicationStatements)
+              .filter(function (medication) {
+                return medication.id;
+              })
+              .map(function (medication) {
+                return {
+                  reference: medication.resourceType + "/" + medication.id
+                };
+              }),
             text: {
               status: "generated",
               div: '<div xmlns="http://www.w3.org/1999/xhtml">Medication information will be added here.</div>'
@@ -561,6 +580,15 @@ function loadAdditionalIPSResources(client, patient) {
                 display: "Relevant diagnostic tests and laboratory data"
               }]
             },
+             entry: currentObservations
+              .filter(function (observation) {
+                return observation.id;
+              })
+              .map(function (observation) {
+                return {
+                  reference: "Observation/" + observation.id
+                };
+              }),
             text: {
               status: "generated",
               div: '<div xmlns="http://www.w3.org/1999/xhtml">Observation results will be added here.</div>'
@@ -577,9 +605,19 @@ function createHealthSummaryBundle() {
 
   var now = new Date().toISOString();
 
-  var resources = [
-    currentPatient
-  ]
+  var appDevice = {
+  resourceType: "Device",
+  id: "health-summary-app",
+  status: "active",
+  deviceName: [{
+    name: "SMART Patient App",
+    type: "user-friendly-name"
+  }]
+};
+var resources = [
+  currentPatient,
+  appDevice
+]
     .concat(currentObservations)
     .concat(currentConditions)
     .concat(currentAllergies)
