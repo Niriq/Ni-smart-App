@@ -260,7 +260,20 @@ document.getElementById("create-ips").addEventListener("click", function () {
         );
       });
     }
-    .map(function (entry) { return entry.resource; })
+   // Loads additional health information for the signed-in patient.
+function loadAdditionalIPSResources(client, patient) {
+  var patientId = client.patient.id || patient.id;
+
+  function searchResources(resourceType) {
+    var query = resourceType + "?patient=" +
+      encodeURIComponent(patientId) + "&_count=100";
+
+    return client.request(query).then(function (bundle) {
+      var entries = bundle && Array.isArray(bundle.entry)
+        ? bundle.entry : [];
+
+      return entries
+        .map(function (entry) { return entry.resource; })
         .filter(function (resource) {
           return resource && resource.resourceType === resourceType;
         });
@@ -279,6 +292,9 @@ document.getElementById("create-ips").addEventListener("click", function () {
     currentAllergies = results[1];
     currentMedicationRequests = results[2];
     currentMedicationStatements = results[3];
+  });
+}
+    results[3];
   });
 }
 
