@@ -538,6 +538,15 @@ function loadAdditionalIPSResources(client, patient) {
                 display: "Problem list"
               }]
             },
+           entry: currentConditions
+              .filter(function (condition) {
+                return condition.id;
+              })
+              .map(function (condition) {
+                return {
+                  reference: "Condition/" + condition.id
+                };
+              }),
             text: {
               status: "generated",
               div: '<div xmlns="http://www.w3.org/1999/xhtml">Condition information will be added here.</div>'
