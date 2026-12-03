@@ -566,22 +566,29 @@ function createHealthSummaryBundle() {
 
   var now = new Date().toISOString();
 
+  var resources = [
+    currentPatient
+  ]
+    .concat(currentObservations)
+    .concat(currentConditions)
+    .concat(currentAllergies)
+    .concat(currentMedicationRequests)
+    .concat(currentMedicationStatements);
+
+  var composition = createIPSComposition();
+
   return {
     resourceType: "Bundle",
     id: "health-summary-" + Date.now(),
     type: "collection",
     timestamp: now,
     entry: [
-  {
-    resource: currentPatient
-  }
-].concat(
-  currentObservations.map(function (observation) {
-    return {
-      resource: observation
-    };
-  })
-)
+      { resource: composition }
+    ].concat(
+      resources.map(function (resource) {
+        return { resource: resource };
+      })
+    )
   };
 }
 
